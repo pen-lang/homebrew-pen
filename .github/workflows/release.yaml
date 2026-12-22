@@ -6,6 +6,12 @@ on:
 jobs:
   release:
     if: contains(github.event.pull_request.labels.*.name, 'release')
+    permissions:
+      actions: read
+      checks: read
+      contents: write
+      issues: read
+      pull-requests: write
     runs-on: ubuntu-latest
     env:
       HOMEBREW_NO_INSTALL_FROM_API: 1
