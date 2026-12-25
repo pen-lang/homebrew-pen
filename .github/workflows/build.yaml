@@ -11,9 +11,9 @@ jobs:
           - macos-14
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: homebrew/actions/setup-homebrew@master
+      - uses: homebrew/actions/setup-homebrew@2026.12.21.1
       - run: brew test-bot
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: bottles
           path: "*.bottle.*"
