@@ -30,7 +30,7 @@ class Pen < Formula
       llvm
       ninja
     ].map do |name|
-      Formula[name].opt_bin
+      formula_opt_bin(name)
     end.join(":")
 
     File.write "pen.sh", <<~EOS
@@ -39,9 +39,9 @@ class Pen < Formula
       export PEN_ROOT=#{prefix}
       export PATH=#{paths}:$PATH
       if ! which rustup >/dev/null; then
-        export PATH=#{Formula["rust"].opt_bin}:$PATH
+        export PATH=#{formula_opt_bin("rust")}:$PATH
       fi
-      #{libexec / "pen"} "$@"
+      #{libexec}/pen "$@"
     EOS
 
     chmod 0755, "pen.sh"
