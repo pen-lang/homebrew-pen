@@ -66,12 +66,12 @@ jobs:
         env:
           ADDITIONS: ${{ needs.release.outputs.additions }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-      # The head of the pull request lags behind the new commit.
+      # Auto-merge would also merge commits pushed later without their bottles.
       - run: |
-          until gh pr merge --auto --squash --match-head-commit "$SHA" "$URL"; do
-            sleep 5
+          until gh pr merge --squash --match-head-commit "$SHA" "$URL"; do
+            sleep 10
           done
-        timeout-minutes: 5
+        timeout-minutes: 30
         env:
           SHA: ${{ steps.commit.outputs.sha || github.event.pull_request.head.sha }}
           URL: ${{ github.event.pull_request.html_url }}
