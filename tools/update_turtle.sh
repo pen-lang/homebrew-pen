@@ -7,7 +7,7 @@ mkdir -p tmp
 
 git clone https://github.com/raviqqe/turtle-build tmp/turtle
 
-version=$(sed -n 's/^version = "\(.*\)"$/\1/p' tmp/turtle/Cargo.toml)
+version=$(yq -r .package.version tmp/turtle/Cargo.toml)
 sed=$(command -v gsed || echo sed)
 
 ${sed} -i "s%^  url .*%  url \"https://github.com/raviqqe/turtle/archive/refs/tags/v${version}.tar.gz\"%" Formula/turtle.rb
