@@ -3,8 +3,8 @@
 class Pen < Formula
   desc "Programming language for scalable development"
   homepage "https://github.com/pen-lang/pen"
-  url "https://github.com/pen-lang/pen/archive/refs/tags/v0.6.8.tar.gz"
-  sha256 "2539f02a5cefe11a75bf4f9d994e2864a537eb499291abf0925585d1f8ee734b"
+  url "https://github.com/pen-lang/pen/archive/refs/tags/v0.6.9.tar.gz"
+  sha256 "70514ef229ded5d1a8869be94b8a391e67ad6f052142fe02f52c49fb856b5955"
   license "MIT"
 
   bottle do
@@ -15,10 +15,16 @@ class Pen < Formula
   depends_on "rust" => [:build, :test]
   depends_on "git"
   depends_on "jq"
-  depends_on "llvm"
+  depends_on "llvm@16"
   depends_on "ninja"
   depends_on "pen-lang/pen/turtle"
+  depends_on "zstd"
   depends_on "rust" => :optional
+  uses_from_macos "ncurses"
+
+  on_linux do
+    depends_on "zlib-ng-compat"
+  end
 
   def install
     system "cargo", "install", *std_cargo_args(path: "cmd/pen")
@@ -27,7 +33,7 @@ class Pen < Formula
     paths = %w[
       git
       jq
-      llvm
+      llvm@16
       ninja
     ].map do |name|
       formula_opt_bin(name)
