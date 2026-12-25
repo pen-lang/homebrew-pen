@@ -4,7 +4,7 @@ pull_request_rules:
       - author=raviqqe
       - -draft
       - check-success=build (ubuntu-latest)
-      - check-success=build (macos-14)
+      - check-success=build (macos-15)
     actions:
       label:
         add:
