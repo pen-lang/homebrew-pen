@@ -10,12 +10,12 @@ jobs:
     env:
       HOMEBREW_NO_INSTALL_FROM_API: 1
     steps:
-      - uses: homebrew/actions/setup-homebrew@master
-      - uses: homebrew/actions/git-user-config@master
+      - uses: homebrew/actions/setup-homebrew@2026.12.21.1
+      - uses: homebrew/actions/git-user-config@2026.12.21.1
       - run: brew pr-pull --debug --workflows build.yaml --tap=${{ github.repository }} ${{ github.event.pull_request.number }}
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
-      - uses: homebrew/actions/git-try-push@master
+      - uses: homebrew/actions/git-try-push@2026.12.21.1
         with:
           branch: main
           token: ${{ github.token }}
