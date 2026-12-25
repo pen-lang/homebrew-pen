@@ -42,15 +42,14 @@ jobs:
     needs: release
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.PR_CREATION_TOKEN }}
-      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      GITHUB_TOKEN: ${{ secrets.PR_CREATION_TOKEN }}
     steps:
       - id: commit
         if: needs.release.outputs.additions != '[]'
         run: |
           sha=$(
             jq --null-input '{
-              query: "mutation ($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+              query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
               variables: {
                 input: {
                   branch: { repositoryNameWithOwner: env.GITHUB_REPOSITORY, branchName: env.HEAD_REF },
@@ -66,12 +65,10 @@ jobs:
         env:
           ADDITIONS: ${{ needs.release.outputs.additions }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-      # Auto-merge would also merge commits pushed later without their bottles.
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      # Retry until the required checks pass because auto-merge would also merge commits pushed later without their bottles.
       - run: |
-          until gh pr merge --squash --match-head-commit "$SHA" "$URL"; do
+          until gh pr merge --squash --match-head-commit ${{ steps.commit.outputs.sha || github.event.pull_request.head.sha }} ${{ github.event.pull_request.html_url }}; do
             sleep 10
           done
         timeout-minutes: 30
-        env:
-          SHA: ${{ steps.commit.outputs.sha || github.event.pull_request.head.sha }}
-          URL: ${{ github.event.pull_request.html_url }}
